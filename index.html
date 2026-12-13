@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XETO Linux</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-hover: #1a2130;
+      --border: #252e3f;
+      --text: #d1d9e6;
+      --heading: #ffffff;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --muted: #8895a7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 0;
+    }
+
+    .nav-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--heading);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(37, 46, 63, 0.6);
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--heading);
+      border-color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .hero {
+      padding: 84px 0 68px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3.25rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 14px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 4px 16px var(--accent-glow);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      color: var(--heading);
+      margin-bottom: 28px;
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      border-color: #384661;
+      background: var(--surface-hover);
+    }
+
+    .card h3 {
+      color: var(--heading);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .arch-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .arch-value {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .arch-note {
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    .download-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .download-info h3 {
+      font-size: 1.35rem;
+      color: var(--heading);
+      margin-bottom: 6px;
+      font-family: monospace;
+    }
+
+    .download-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.3rem; }
+      .hero { padding: 56px 0 44px; }
+    }
+  </style>
+<style id="fix">
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+.container{max-width:1360px!important;width:94%!important}
+.hero{padding:130px 0 110px!important}
+section{padding:110px 0!important;min-height:55vh;display:flex;flex-direction:column;justify-content:center}
+.grid-3,.grid-4{gap:28px!important}
+.card{padding:34px 28px!important}
+.download-card{padding:42px 38px!important}
+</style>
+<style id="xeto-stretch">
+html{scroll-behavior:smooth;scroll-padding-top:115px}
+.container{max-width:1380px!important;width:94%!important}
+.hero{padding:140px 0 115px!important}
+section{padding:115px 0!important;min-height:58vh;display:flex;flex-direction:column;justify-content:center}
+.grid-3,.grid-4{gap:28px!important}
+.card{padding:36px 30px!important}
+.download-card{padding:44px 40px!important}
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <div class="nav-top">
+        <a href="#" class="logo">XETO <span>Linux</span></a>
+        <nav class="nav-links">
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#architecture" data-i18n="nav_arch">Architecture</a>
+          <a href="#download" data-i18n="nav_download">Download</a>
+        </nav>
+      </div>
+      <div class="lang-bar" id="lang-bar">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="uk">UK</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="it">IT</button>
+        <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        <button type="button" class="lang-btn" data-lang="pl">PL</button>
+        <button type="button" class="lang-btn" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-lang="zh">ZH</button>
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="ar">AR</button>
+        <button type="button" class="lang-btn" data-lang="hi">HI</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="badge">x86_64 &bull; OpenRC &bull; Glibc</div>
+      <h1>XETO Linux</h1>
+      <p data-i18n="hero_desc">Fast, minimalist Linux distribution without systemd. Built on OpenRC, Glibc, and pacman.</p>
+      <a href="#download" class="btn" data-i18n="btn_download">Download ISO</a>
+    </div>
+
+    <section id="features">
+      <h2 data-i18n="features_title">Key Features</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="f1_title">OpenRC over systemd</h3>
+          <p data-i18n="f1_desc">Simple and fast init system using shell scripts without bloated daemons.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2_title">Pacman Manager</h3>
+          <p data-i18n="f2_desc">Fast package updates powered by Artix Linux repositories.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2 data-i18n="arch_title">System Architecture</h2>
+      <div class="grid-4">
+        <div class="card">
+          <span class="arch-label" data-i18n="arch_init_lbl">Init System</span>
+          <span class="arch-value">OpenRC</span>
+          <span class="arch-note" data-i18n="arch_init_note">Dependency-based init</span>
+        </div>
+        <div class="card">
+          <span class="arch-label" data-i18n="arch_libc_lbl">C Library</span>
+          <span class="arch-value">Glibc</span>
+          <span class="arch-note" data-i18n="arch_libc_note">Full binary compatibility</span>
+        </div>
+        <div class="card">
+          <span class="arch-label" data-i18n="arch_kern_lbl">Kernel &amp; FS</span>
+          <span class="arch-value">linux-xeto</span>
+          <span class="arch-note" data-i18n="arch_kern_note">Custom kernel build</span>
+        </div>
+        <div class="card">
+          <span class="arch-label" data-i18n="arch_pkg_lbl">Packages</span>
+          <span class="arch-value">pacman</span>
+          <span class="arch-note" data-i18n="arch_pkg_note">Artix repositories</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2 data-i18n="dl_title">Download</h2>
+      <div class="download-card">
+        <div class="download-info">
+          <h3>xeto-linux.iso</h3>
+          <p>x86_64 | Glibc + OpenRC | SourceForge</p>
+        </div>
+        <a href="https://sourceforge.net/projects/xeto-linux" target="_blank" rel="noopener noreferrer" class="btn">SourceForge</a>
+      </div>
+    </section>
+  </main>
+  
+  <script>
+const t = {"en": ["Features", "Architecture", "Download", "Fast, minimalist Linux distribution without systemd. Built on OpenRC, Glibc, and pacman.", "Download ISO", "Key Features", "OpenRC over systemd", "Simple and fast init system using shell scripts without bloated daemons.", "Pacman Manager", "Fast package updates powered by Artix Linux repositories.", "XE4FS", "Custom filesystem tools and linux-xeto kernel.", "System Architecture", "Init System", "Dependency-based init", "C Library", "Full binary compatibility", "Kernel & FS", "Custom kernel build", "Packages", "Artix repositories", "Download"], "ru": ["Особенности", "Архитектура", "Скачать", "Быстрый минималистичный дистрибутив Linux без systemd. Построен на OpenRC, Glibc и pacman.", "Скачать ISO", "Ключевые особенности", "OpenRC вместо systemd", "Простая и быстрая система инициализации на shell-скриптах без громоздких демонов.", "Пакетный менеджер Pacman", "Быстрое обновление пакетов на базе репозиториев Artix Linux.", "XE4FS", "Собственные утилиты файловой системы и ядро linux-xeto.", "Архитектура системы", "Система инициализации", "Запуск на основе зависимостей", "Библиотека C", "Полная бинарная совместимость", "Ядро и ФС", "Собственная сборка ядра", "Пакеты", "Репозитории Artix", "Скачать"], "uk": ["Особливості", "Архітектура", "Завантажити", "Швидкий мінімалістичний дистрибутив Linux без systemd. Побудований на OpenRC, Glibc та pacman.", "Завантажити ISO", "Ключові особливості", "OpenRC замість systemd", "Проста та швидка система ініціалізації на shell-скриптах без громіздких демонів.", "Пакетний менеджер Pacman", "Швидке оновлення пакетів на базі репозиторіїв Artix Linux.", "XE4FS", "Власні утиліти файлової системи та ядро linux-xeto.", "Архітектура системи", "Система ініціалізації", "Запуск на основі залежностей", "Бібліотека C", "Повна бінарна сумісність", "Ядро та ФС", "Власна збірка ядра", "Пакети", "Репозиторії Artix", "Завантажити"], "de": ["Funktionen", "Architektur", "Herunterladen", "Schnelle, minimalistische Linux-Distribution ohne systemd. Basiert auf OpenRC, Glibc und pacman.", "ISO herunterladen", "Hauptfunktionen", "OpenRC statt systemd", "Einfaches und schnelles Init-System mit Shell-Skripten ohne überladene Daemons.", "Pacman-Paketmanager", "Schnelle Paket-Updates über Artix-Linux-Repositories.", "XE4FS", "Eigene Dateisystem-Tools und linux-xeto-Kernel.", "Systemarchitektur", "Init-System", "Abhängigkeitsbasiertes Init", "C-Bibliothek", "Volle Binärkompatibilität", "Kernel & FS", "Eigener Kernel-Build", "Pakete", "Artix-Repositories", "Herunterladen"], "fr": ["Fonctionnalités", "Architecture", "Télécharger", "Distribution Linux rapide et minimaliste sans systemd. Basée sur OpenRC, Glibc et pacman.", "Télécharger ISO", "Fonctionnalités clés", "OpenRC plutôt que systemd", "Système init simple et rapide utilisant des scripts shell sans démons lourds.", "Gestionnaire Pacman", "Mises à jour rapides via les dépôts Artix Linux.", "XE4FS", "Outils de système de fichiers personnalisés et noyau linux-xeto.", "Architecture système", "Init", "Init basé sur les dépendances", "Bibliothèque C", "Compatibilité binaire totale", "Noyau et FS", "Compilation noyau dédiée", "Paquets", "Dépôts Artix", "Télécharger"], "es": ["Características", "Arquitectura", "Descargar", "Distribución Linux rápida y minimalista sin systemd. Basada en OpenRC, Glibc y pacman.", "Descargar ISO", "Características principales", "OpenRC en lugar de systemd", "Sistema de inicio simple y rápido mediante scripts de shell sin demonios pesados.", "Gestor Pacman", "Actualizaciones rápidas con los repositorios de Artix Linux.", "XE4FS", "Herramientas propias de sistema de archivos y kernel linux-xeto.", "Arquitectura del sistema", "Sistema Init", "Inicio basado en dependencias", "Biblioteca C", "Compatibilidad binaria total", "Kernel y FS", "Compilación propia del kernel", "Paquetes", "Repositorios de Artix", "Descargar"], "it": ["Caratteristiche", "Architettura", "Scarica", "Distribuzione Linux veloce e minimalista senza systemd. Basata su OpenRC, Glibc e pacman.", "Scarica ISO", "Caratteristiche principali", "OpenRC invece di systemd", "Sistema di init semplice e veloce con script shell senza demoni pesanti.", "Gestore Pacman", "Aggiornamenti rapidi tramite i repository di Artix Linux.", "XE4FS", "Strumenti personalizzati per il filesystem e kernel linux-xeto.", "Architettura di sistema", "Sistema Init", "Init basato sulle dipendenze", "Libreria C", "Piena compatibilità binaria", "Kernel e FS", "Build kernel personalizzata", "Pacchetti", "Repository Artix", "Scarica"], "pt": ["Recursos", "Arquitetura", "Baixar", "Distribuição Linux rápida e minimalista sem systemd. Construída com OpenRC, Glibc e pacman.", "Baixar ISO", "Principais recursos", "OpenRC em vez de systemd", "Sistema de inicialização simples e rápido usando scripts shell sem daemons pesados.", "Gerenciador Pacman", "Atualizações rápidas com os repositórios do Artix Linux.", "XE4FS", "Ferramentas próprias de sistema de arquivos e kernel linux-xeto.", "Arquitetura do sistema", "Sistema Init", "Init baseado em dependências", "Biblioteca C", "Compatibilidade binaria total", "Kernel e FS", "Compilação própria do kernel", "Pacotes", "Repositórios Artix", "Baixar"], "pl": ["Funkcje", "Architektura", "Pobierz", "Szybka, minimalistyczna dystrybucja Linux bez systemd. Oparta na OpenRC, Glibc i pacman.", "Pobierz ISO", "Kluczowe funkcje", "OpenRC zamiast systemd", "Prosty i szybki system init oparty na skryptach powłoki bez zbędnych demonów.", "Menedżer Pacman", "Szybkie aktualizacje pakietów z repozytoriów Artix Linux.", "XE4FS", "Własne narzędzia systemu plików oraz jądro linux-xeto.", "Architektura systemu", "System Init", "Init oparty na zależnościach", "Biblioteka C", "Pełna zgodność binarna", "Jądro i FS", "Własna kompilacja jądra", "Pakiety", "Repozytoria Artix", "Pobierz"], "tr": ["Özellikler", "Mimari", "İndir", "systemd içermeyen hızlı ve minimalist Linux dağıtımı. OpenRC, Glibc ve pacman üzerine kurulu.", "ISO İndir", "Temel Özellikler", "systemd yerine OpenRC", "Şişkin arka plan programları olmadan kabuk betikleri kullanan basit ve hızlı init sistemi.", "Pacman Yöneticisi", "Artix Linux depolarıyla hızlı paket güncellemeleri.", "XE4FS", "Özel dosya sistemi araçları ve linux-xeto çekirdeği.", "Sistem Mimarisi", "Init Sistemi", "Bağımlılık tabanlı init", "C Kütüphanesi", "Tam ikili uyumluluk", "Çekirdek ve FS", "Özel çekirdek derlemesi", "Paketler", "Artix depoları", "İndir"], "zh": ["特性", "系统架构", "下载", "快速、极简且不含 systemd 的 Linux 发行版。基于 OpenRC、Glibc 和 pacman 构建。", "下载 ISO", "核心特性", "以 OpenRC 替代 systemd", "使用 Shell 脚本的简单快速初始化系统，没有臃肿的守护进程。", "Pacman 包管理器", "由 Artix Linux 软件源提供支持的高速软件包更新。", "XE4FS", "自定义文件系统工具与 linux-xeto 内核。", "系统架构", "初始化系统", "基于依赖关系的启动", "C 标准库", "完整的二进制兼容性", "内核与文件系统", "定制编译内核", "软件包", "Artix 软件源", "下载"], "ja": ["特徴", "システム構成", "ダウンロード", "systemdを採用しない高速でミニマルなLinuxディストリビューション。OpenRC、Glibc、pacmanベース。", "ISOをダウンロード", "主な特徴", "systemdの代わりにOpenRC", "肥大化したデーモンなしでシェルスクリプトを使うシンプルで高速なinitシステム。", "Pacmanマネージャー", "Artix Linuxリポジトリによる高速なパッケージ更新。", "XE4FS", "独自のファイルシステムツールとlinux-xetoカーネル。", "システム構成", "Initシステム", "依存関係ベースの起動", "Cライブラリ", "完全なバイナリ互換性", "カーネルとFS", "独自ビルドカーネル", "パッケージ", "Artixリポジトリ", "ダウンロード"], "ko": ["기능", "시스템 아키텍처", "다운로드", "systemd가 없는 빠르고 미니멀한 Linux 배포판. OpenRC, Glibc, pacman 기반.", "ISO 다운로드", "주요 기능", "systemd 대신 OpenRC", "무거운 데몬 없이 셸 스크립트를 사용하는 단순하고 빠른 init 시스템.", "Pacman 관리자", "Artix Linux 저장소 기반의 빠른 패키지 업데이트.", "XE4FS", "자체 파일 시스템 도구 및 linux-xeto 커널.", "시스템 아키텍처", "Init 시스템", "의존성 기반 초기화", "C 라이브러리", "완전한 바이너리 호환성", "커널 및 FS", "커스텀 커널 빌드", "패키지", "Artix 저장소", "다운로드"], "ar": ["الميزات", "البنية", "تنزيل", "توزيعة لينكس سريعة وبسيطة بدون systemd. مبنية على OpenRC و Glibc و pacman.", "تنزيل ISO", "الميزات الرئيسية", "OpenRC بدلاً من systemd", "نظام تهيئة بسيط وسريع يعتمد على نصوص shell بدون عمليات خلفية ثقيلة.", "مدير الحزم Pacman", "تحديثات سريعة للحزم مدعومة بمستودعات Artix Linux.", "XE4FS", "أدوات نظام ملفات مخصصة ونواة linux-xeto.", "بنية النظام", "نظام التهيئة", "تهيئة قائمة على التبعيات", "مكتبة C", "توافق ثنائي كامل", "النواة ونظام الملفات", "بناء نواة مخصص", "الحزم", "مستودعات Artix", "تنزيل"], "hi": ["विशेषताएँ", "सिस्टम आर्किटेक्चर", "डाउनलोड", "systemd के बिना तेज़ और मिनिमलिस्ट Linux डिस्ट्रीब्यूशन। OpenRC, Glibc और pacman पर आधारित।", "ISO डाउनलोड करें", "मुख्य विशेषताएँ", "systemd की जगह OpenRC", "भारी डेमॉन के बिना शेल स्क्रिप्ट का उपयोग करने वाला सरल और तेज़ init सिस्टम।", "Pacman मैनेजर", "Artix Linux रिपॉजिटरी द्वारा संचालित तेज़ पैकेज अपडेट।", "XE4FS", "कस्टम फ़ाइल सिस्टम टूल्स और linux-xeto कर्नेल।", "सिस्टम आर्किटेक्चर", "Init सिस्टम", "डिपेंडेंसी-आधारित बूट", "C लाइब्रेरी", "पूर्ण बाइनरी संगतता", "कर्नेल और FS", "कस्टम कर्नेल बिल्ड", "पैकेज", "Artix रिपॉजिटरी", "डाउनलोड"]};
+const keys = ["nav_features","nav_arch","nav_download","hero_desc","btn_download","features_title","f1_title","f1_desc","f2_title","f2_desc","f3_title","f3_desc","arch_title","arch_init_lbl","arch_init_note","arch_libc_lbl","arch_libc_note","arch_kern_lbl","arch_kern_note","arch_pkg_lbl","arch_pkg_note","dl_title"];
+const btns = document.querySelectorAll(".lang-btn");
+function setLanguage(lang) {
+  const arr = t[lang] || t.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const idx = keys.indexOf(el.getAttribute("data-i18n"));
+    if (idx !== -1) el.textContent = arr[idx];
+  });
+  btns.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  try { localStorage.setItem("xeto_lang", lang); } catch (e) {}
+}
+btns.forEach(b => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
+try { const s = localStorage.getItem("xeto_lang"); if (s && t[s]) setLanguage(s); } catch (e) {}
+</script>
+</body>
+</html>
